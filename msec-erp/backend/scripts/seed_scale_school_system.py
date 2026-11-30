@@ -184,7 +184,7 @@ def seed_scale_school_system():
         # 4. SUPER ADMIN & PRINCIPAL
         # -------------------------------------------------------------
         print("\n[4/8] Verifying Super Admin and Principal...")
-        # Super Admin (admin / adrin)
+        # Super Admin (admin / jeffy)
         super_admin_user = db.execute(select(User).where(User.username == "admin")).scalar_one_or_none()
         if not super_admin_user:
             super_admin_user = User(
@@ -192,7 +192,7 @@ def seed_scale_school_system():
                 username="admin",
                 email="admin@msec.edu.in",
                 hashed_password=PASSWORD_HASH,
-                full_name="Trustee Adrin",
+                full_name="Trustee jeffy",
                 phone_number="9811000000",
                 portal_type="staff",
                 is_active=True,

@@ -60,7 +60,7 @@ class AuthService:
             "student": "student1",
             "alumni": "parent1",
             "alumini": "parent1",
-            "admin": "adrin",
+            "admin": "jeffy",
         }
         clean_id = demo_aliases.get(clean_id.lower(), clean_id)
         user = None

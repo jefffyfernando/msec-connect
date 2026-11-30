@@ -207,7 +207,7 @@ def sync_demo_accounts():
 
         # 4. Super Admin and Admin Accounts Password Update
         print("\n[+] Updating Admin and Super Admin accounts to password '123'...")
-        admin_usernames = ["adrin", "superadmin_test"]
+        admin_usernames = ["jeffy", "superadmin_test"]
         for u_name in admin_usernames:
             user = db.execute(select(User).where(User.username == u_name)).scalar_one_or_none()
             if user:

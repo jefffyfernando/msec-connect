@@ -238,7 +238,7 @@ def _verify_student_download_permission(current_user: User, student: Student, db
     """
     user_roles = [ur.role.name for ur in current_user.user_roles if ur.role] if hasattr(current_user, "user_roles") else []
     is_admin = (
-        current_user.username == "adrin"
+        current_user.username == "jeffy"
         or any(r in user_roles for r in ["super_admin", "school_admin", "principal"])
     )
     if is_admin:
@@ -324,7 +324,7 @@ def get_staff_id_card(
 
     user_roles = [ur.role.name for ur in current_user.user_roles if ur.role] if hasattr(current_user, "user_roles") else []
     is_admin = (
-        current_user.username == "adrin"
+        current_user.username == "jeffy"
         or any(r in user_roles for r in ["super_admin", "school_admin", "principal"])
     )
     if not is_admin and staff.user_id != current_user.id:

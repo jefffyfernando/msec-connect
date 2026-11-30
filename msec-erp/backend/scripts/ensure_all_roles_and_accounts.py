@@ -40,9 +40,9 @@ def ensure_roles_and_accounts():
         # 2. Define key users
         users_to_ensure = [
             {
-                "username": "adrin",
-                "full_name": "Adrin (Super Admin)",
-                "email": "adrin@msec.edu.in",
+                "username": "jeffy",
+                "full_name": "jeffy (Super Admin)",
+                "email": "jeffy@msec.edu.in",
                 "portal_type": "staff",
                 "roles": ["super_admin"],
             },

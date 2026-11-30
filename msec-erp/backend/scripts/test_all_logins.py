@@ -2,7 +2,7 @@ import urllib.request
 import json
 
 tests = [
-    ('adrin', '123', 'staff'),
+    ('jeffy', '123', 'staff'),
     ('viceadmin', '123', 'staff'),
     ('coordinator1', '123', 'staff'),
     ('staff', '123', 'staff'),

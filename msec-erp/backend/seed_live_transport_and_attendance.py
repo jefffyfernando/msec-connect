@@ -176,7 +176,7 @@ def run_seed():
         "Biology, Chemistry, Hindi Language | Morning assembly & lecture attended",
     ]
 
-    staff_user = c.execute("SELECT id FROM users WHERE username IN ('staff', 'teacher1', 'adrin')").fetchone()
+    staff_user = c.execute("SELECT id FROM users WHERE username IN ('staff', 'teacher1', 'jeffy')").fetchone()
     marked_by = staff_user[0] if staff_user else '94a6ac7b7d9f4ba0b0eca55812fdf8be'
 
     for s_idx, s in enumerate(students):

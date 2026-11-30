@@ -45,7 +45,7 @@ export const ExaminationsPage: React.FC = () => {
   const isStaff = !isStudent && !isParent;
 
   const isSuperAdmin =
-    user?.roles?.includes('super_admin') || user?.username === 'adrin';
+    user?.roles?.includes('super_admin') || user?.username === 'jeffy';
   const isCoordinator =
     !isSuperAdmin &&
     (user?.roles?.includes('coordinator') ||
@@ -189,7 +189,7 @@ export const ExaminationsPage: React.FC = () => {
           subject_code: 'CS',
           max_marks: 100,
           pass_marks: 35,
-          faculty_name: 'Adrin (Correspondent)',
+          faculty_name: 'User (Correspondent)',
         };
         setGradingSheet(sheet);
 
@@ -226,7 +226,7 @@ export const ExaminationsPage: React.FC = () => {
           subject_code: 'CS',
           max_marks: 100,
           pass_marks: 35,
-          faculty_name: 'Adrin (Correspondent)',
+          faculty_name: 'User (Correspondent)',
         });
         const fallbackList = (schoolData.students || []).slice(0, 50).map((s: any, idx: number) => {
           const baseScore = 72 + ((idx * 7) % 26);

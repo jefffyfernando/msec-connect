@@ -54,7 +54,7 @@ const getDemoUserProfile = (
     assignedPortal = 'parent';
     roles = ['parent'];
     fullName = 'Rajesh Sharma (Alumni)';
-  } else if (u === 'admin' || u === 'adrin') {
+  } else if (u === 'admin') {
     roles = ['correspondent', 'admin', 'staff', 'super_admin'];
     fullName = 'Admin (Correspondent)';
   } else if (u === 'principal') {
@@ -101,16 +101,27 @@ const getDemoUserProfile = (
   return { profile, access_token, refresh_token };
 };
 
-export const LoginPage: React.FC = () => {
+export interface LoginPageProps {
+  embeddedOnRoot?: boolean;
+  onBack?: () => void;
+  initialPortal?: 'staff' | 'student' | 'parent';
+}
+
+export const LoginPage: React.FC<LoginPageProps> = ({
+  embeddedOnRoot = false,
+  onBack,
+  initialPortal: propInitialPortal,
+}) => {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Read initial portal type from query parameters e.g. /login?portal=student
+  // Read initial portal type from prop or query parameters
   const searchParams = new URLSearchParams(location.search);
   const portalParam = searchParams.get('portal');
   const initialPortal: 'staff' | 'student' | 'parent' =
-    portalParam === 'student' ? 'student' : portalParam === 'parent' || portalParam === 'alumni' ? 'parent' : 'staff';
+    propInitialPortal ||
+    (portalParam === 'student' ? 'student' : portalParam === 'parent' || portalParam === 'alumni' ? 'parent' : 'staff');
 
   const [portalType, setPortalType] = useState<'staff' | 'student' | 'parent'>(initialPortal);
   const [username, setUsername] = useState('');
@@ -233,7 +244,7 @@ export const LoginPage: React.FC = () => {
         'student',
         'alumni',
         'alumini',
-        'adrin',
+        'admin',
         'staff',
         'principal',
         'viceadmin',
@@ -344,14 +355,26 @@ export const LoginPage: React.FC = () => {
         <div className="w-full max-w-[356px] sm:max-w-md mx-auto p-4 sm:p-6 space-y-2.5 sm:space-y-4 rounded-3xl bg-gradient-to-br from-white/75 via-sky-50/48 to-violet-50/52 backdrop-blur-2xl backdrop-saturate-200 border border-white/90 shadow-[0_24px_60px_rgba(30,27,75,0.22),0_0_36px_rgba(56,189,248,0.2),inset_0_2px_1.5px_rgba(255,255,255,0.98)]">
           {/* Top-Left Return Link Inside the Glass Box */}
           <div className="flex items-center justify-start">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1 text-[10.5px] sm:text-[11px] font-bold text-indigo-800 hover:text-indigo-950 transition-all py-1 px-2.5 sm:py-1.5 sm:px-3 rounded-full bg-white/80 hover:bg-white backdrop-blur-xl border border-white/95 shadow-2xs"
-            >
-              <ArrowLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-indigo-600 shrink-0" />
-              <span className="sm:hidden">Back to Home</span>
-              <span className="hidden sm:inline">Return to School Website</span>
-            </Link>
+            {embeddedOnRoot && onBack ? (
+              <button
+                type="button"
+                onClick={onBack}
+                aria-label="Back"
+                title="Back"
+                className="inline-flex items-center justify-center p-2 rounded-full bg-white/80 hover:bg-white text-indigo-800 hover:text-indigo-950 backdrop-blur-xl border border-white/95 shadow-2xs transition-all cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-600 shrink-0" />
+              </button>
+            ) : (
+              <Link
+                to="/"
+                aria-label="Back"
+                title="Back"
+                className="inline-flex items-center justify-center p-2 rounded-full bg-white/80 hover:bg-white text-indigo-800 hover:text-indigo-950 backdrop-blur-xl border border-white/95 shadow-2xs transition-all"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-600 shrink-0" />
+              </Link>
+            )}
           </div>
 
           {/* Header Title */}
@@ -394,8 +417,7 @@ export const LoginPage: React.FC = () => {
                   : 'text-slate-700 hover:bg-white/45'
               }`}
             >
-              <span className="sm:hidden">Register</span>
-              <span className="hidden sm:inline">Register as Alumni</span>
+              Register
             </button>
           </div>
 
@@ -541,8 +563,7 @@ export const LoginPage: React.FC = () => {
               }`}
             >
               <Briefcase className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-sky-600 shrink-0" />
-              <span className="sm:hidden">Staff</span>
-              <span className="hidden sm:inline truncate">Staff / Admin</span>
+              <span>Staff</span>
             </button>
 
             <button
@@ -600,7 +621,7 @@ export const LoginPage: React.FC = () => {
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder={
                     portalType === 'staff'
-                      ? 'Username (adrin / staff)'
+                      ? 'Username (user / staff)'
                       : portalType === 'student'
                       ? 'Student ID or username'
                       : 'Alumni ID or username'
@@ -699,7 +720,7 @@ export const LoginPage: React.FC = () => {
               <span className="text-[10px] font-semibold text-slate-600">Pass: 123</span>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5 text-xs">
+            <div className="grid grid-cols-3 gap-1.5 text-xs">
               <button
                 type="button"
                 disabled={loading}
@@ -707,7 +728,7 @@ export const LoginPage: React.FC = () => {
                 className="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-white/75 hover:bg-white backdrop-blur-md border border-white text-left transition-all flex items-center justify-between cursor-pointer min-h-[36px] sm:min-h-[40px] shadow-2xs"
               >
                 <strong className="text-slate-900 text-[11px] sm:text-xs font-bold">Alumni</strong>
-                <span className="text-[10px] text-sky-700 font-mono">alumni</span>
+                <span className="text-[10px] text-sky-700 font-mono hidden sm:inline">alumni</span>
               </button>
 
               <button
@@ -717,7 +738,7 @@ export const LoginPage: React.FC = () => {
                 className="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-white/75 hover:bg-white backdrop-blur-md border border-white text-left transition-all flex items-center justify-between cursor-pointer min-h-[36px] sm:min-h-[40px] shadow-2xs"
               >
                 <strong className="text-slate-900 text-[11px] sm:text-xs font-bold">Student</strong>
-                <span className="text-[10px] text-indigo-700 font-mono">student</span>
+                <span className="text-[10px] text-indigo-700 font-mono hidden sm:inline">student</span>
               </button>
 
               <button
@@ -727,17 +748,7 @@ export const LoginPage: React.FC = () => {
                 className="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-white/75 hover:bg-white backdrop-blur-md border border-white text-left transition-all flex items-center justify-between cursor-pointer min-h-[36px] sm:min-h-[40px] shadow-2xs"
               >
                 <strong className="text-slate-900 text-[11px] sm:text-xs font-bold">Faculty</strong>
-                <span className="text-[10px] text-emerald-700 font-mono">faculty</span>
-              </button>
-
-              <button
-                type="button"
-                disabled={loading}
-                onClick={() => handleQuickDemoLogin('admin', '123', 'staff')}
-                className="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-white/75 hover:bg-white backdrop-blur-md border border-white text-left transition-all flex items-center justify-between cursor-pointer min-h-[36px] sm:min-h-[40px] shadow-2xs"
-              >
-                <strong className="text-slate-900 text-[11px] sm:text-xs font-bold">Admin</strong>
-                <span className="text-[10px] text-rose-700 font-mono">admin</span>
+                <span className="text-[10px] text-emerald-700 font-mono hidden sm:inline">faculty</span>
               </button>
             </div>
           </div>

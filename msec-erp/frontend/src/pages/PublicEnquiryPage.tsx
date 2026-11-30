@@ -55,7 +55,7 @@ export const PublicEnquiryPage: React.FC<PublicEnquiryPageProps> = ({ isPublic =
           user.roles?.some((r) =>
             ['super_admin', 'school_admin', 'principal', 'admin', 'counselor'].includes(r)
           ) ||
-          user.username === 'adrin')
+          user.username === 'jeffy')
     );
 
   const toast = useToast();

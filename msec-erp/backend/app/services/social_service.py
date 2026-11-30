@@ -158,7 +158,7 @@ class SocialService:
 
         # System/Admin author fallback
         admin_user = db.execute(
-            select(User).where(User.username == "adrin")
+            select(User).where(User.username == "jeffy")
         ).scalar_one_or_none() or db.execute(select(User)).scalars().first()
 
         author_id = admin_user.id if admin_user else student.user_id
@@ -190,7 +190,7 @@ class SocialService:
     ) -> PaginatedFeedResponse:
         user_roles = [ur.role.name for ur in current_user.user_roles if ur.role] if hasattr(current_user, "user_roles") else []
         is_admin_or_staff = (
-            current_user.username == "adrin"
+            current_user.username == "jeffy"
             or any(r in user_roles for r in ["super_admin", "school_admin", "principal", "teacher", "staff"])
         )
 
@@ -544,7 +544,7 @@ class SocialService:
         if existing_count > 0:
             return
 
-        admin_user = db.execute(select(User).where(User.username == "adrin")).scalar_one_or_none()
+        admin_user = db.execute(select(User).where(User.username == "jeffy")).scalar_one_or_none()
         if not admin_user:
             admin_user = db.execute(select(User)).scalars().first()
         if not admin_user:

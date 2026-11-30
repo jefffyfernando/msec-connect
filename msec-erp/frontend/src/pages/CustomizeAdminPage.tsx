@@ -683,7 +683,7 @@ export const CustomizeAdminPage: React.FC = () => {
                   <tbody className="divide-y divide-slate-200/60 font-medium text-slate-700">
                     <tr>
                       <td className="py-2.5 px-3 font-mono text-[11px] text-slate-500">Today 10:45 AM</td>
-                      <td className="py-2.5 px-3 font-bold text-slate-900">adrin (Super Admin)</td>
+                      <td className="py-2.5 px-3 font-bold text-slate-900">user (Super Admin)</td>
                       <td className="py-2.5 px-3">Update System Configuration</td>
                       <td className="py-2.5 px-3">Customization</td>
                       <td className="py-2.5 px-3"><span className="text-emerald-600 font-bold">SUCCESS</span></td>

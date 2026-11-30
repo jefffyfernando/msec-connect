@@ -5,6 +5,7 @@ import { AnimatedInstitutionalLogo } from '../components/AnimatedInstitutionalLo
 import { AnimatedCampusGate } from '../components/AnimatedCampusGate';
 import { AnimatedCourtyardScene } from '../components/AnimatedCourtyardScene';
 import { FrostedRubGlass } from '../components/FrostedRubGlass';
+import { LoginPage } from './LoginPage';
 import '../components/WelcomeScreen.css';
 import heroStudentsImg from '../assets/hero-students.jpg';
 import womensCollegeImg from '../assets/womens-college.jpg';
@@ -20,6 +21,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ initialOpenLogin = fal
   const [isOpeningGate, setIsOpeningGate] = useState(false);
   const [showCampusPicker, setShowCampusPicker] = useState(false);
   const [isClosingPicker, setIsClosingPicker] = useState(false);
+  const [showRootLogin, setShowRootLogin] = useState(Boolean(initialOpenLogin));
+  const [rootLoginPortal, setRootLoginPortal] = useState<'staff' | 'student' | 'parent'>('parent');
   const enterTimersRef = useRef<number[]>([]);
 
   const clearEnterTimers = useCallback(() => {
@@ -82,13 +85,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({ initialOpenLogin = fal
     const params = new URLSearchParams(location.search);
     if (params.get('login') === 'true' || initialOpenLogin) {
       const portalParam = params.get('portal');
-      const portalQuery = portalParam ? `?portal=${portalParam}` : '';
-      navigate(`/login${portalQuery}`, { replace: true });
+      setRootLoginPortal(
+        portalParam === 'student' ? 'student' : portalParam === 'staff' ? 'staff' : 'parent'
+      );
+      setShowRootLogin(true);
+      if (location.search) {
+        navigate('/', { replace: true });
+      }
     }
-  }, [location, initialOpenLogin, navigate]);
+  }, [location.search, initialOpenLogin, navigate]);
 
   const handleOpenLogin = (portal: 'staff' | 'student' | 'parent' | 'alumni' = 'alumni') => {
-    navigate(`/login?portal=${portal}`);
+    setRootLoginPortal(portal === 'student' ? 'student' : portal === 'staff' ? 'staff' : 'parent');
+    setShowRootLogin(true);
   };
 
   return (
@@ -262,6 +271,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({ initialOpenLogin = fal
               </div>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* ROOT-URL EMBEDDED SIGN IN OVERLAY (stays cleanly at /) */}
+      {showRootLogin && (
+        <div className="fixed inset-0 z-50 overflow-y-auto page-switch-enter">
+          <LoginPage
+            embeddedOnRoot
+            initialPortal={rootLoginPortal}
+            onBack={() => setShowRootLogin(false)}
+          />
         </div>
       )}
     </div>

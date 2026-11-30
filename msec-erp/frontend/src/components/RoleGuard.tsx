@@ -51,7 +51,7 @@ export const RoleGuard: React.FC<RoleGuardProps> = ({
   // 2. Check roles if specified
   if (allowedRoles && allowedRoles.length > 0) {
     const userRoles = user.roles || [];
-    const isSuperAdmin = userRoles.includes('super_admin') || user.username === 'adrin';
+    const isSuperAdmin = userRoles.includes('super_admin') || user.username === 'jeffy';
     const hasRole = isSuperAdmin || allowedRoles.some((role) => userRoles.includes(role));
 
     if (!hasRole) {

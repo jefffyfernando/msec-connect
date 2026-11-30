@@ -421,7 +421,7 @@ export const ModuleHubPage: React.FC = () => {
   });
 
   const [managedUsers, setManagedUsers] = useState([
-    { id: 'usr-1', username: 'adrin', fullName: 'Adrin (Super Admin)', assignedRole: 'Super Admin', category: 'admin', portalScope: 'Full Institutional Governance', status: 'Active', email: 'correspondent@msec.edu.in', phone: '+91 98450 11001', lastLogin: '10 mins ago', permissions: ['Full Access', 'Financial Sanctions', 'System Customization', 'Affiliation Governance'] },
+    { id: 'usr-1', username: 'user', fullName: 'User (Super Admin)', assignedRole: 'Super Admin', category: 'admin', portalScope: 'Full Institutional Governance', status: 'Active', email: 'correspondent@msec.edu.in', phone: '+91 98450 11001', lastLogin: '10 mins ago', permissions: ['Full Access', 'Financial Sanctions', 'System Customization', 'Affiliation Governance'] },
     { id: 'usr-vice', username: 'viceadmin', fullName: 'Dr. Marcus Vance (Vice Admin)', assignedRole: 'Vice Admin', category: 'admin', portalScope: 'Operational Administration & Campus Supervision', status: 'Active', email: 'viceadmin@msec.edu.in', phone: '+91 98450 11015', lastLogin: '15 mins ago', permissions: ['Staff Oversight', 'Timetable Management', 'Student Discipline', 'Administrative Governance'] },
     { id: 'usr-2', username: 'principal', fullName: 'Dr. Arthur Vance', assignedRole: 'Super Admin', category: 'admin', portalScope: 'Academic Council & Faculty Appraisals', status: 'Active', email: 'principal@msec.edu.in', phone: '+91 98450 11002', lastLogin: '25 mins ago', permissions: ['Academic Governance', 'Faculty Reviews', 'Exam Approvals', 'Disciplinary Oversight'] },
     { id: 'usr-3', username: 'staff', fullName: 'Elena Rostova (Office Desk)', assignedRole: 'Vice Admin', category: 'admin', portalScope: 'Office Desk, Admissions & Counter Operations', status: 'Active', email: 'office.desk@msec.edu.in', phone: '+91 98450 11003', lastLogin: 'Just now', permissions: ['150 Student Directory', 'Fee Collection & Dues', 'Gate Pass Checkpoints', 'Bonafide Issuance'] },
@@ -2218,7 +2218,7 @@ export const ModuleHubPage: React.FC = () => {
                 <h3 className="font-bold text-xs uppercase tracking-wider text-slate-500">Core Subject Averages</h3>
                 <div className="space-y-2.5">
                   {[
-                    { subject: 'Computer Science & AI (CS)', avg: 91.2, faculty: 'Adrin / Mr. David Joseph', color: 'bg-blue-600' },
+                    { subject: 'Computer Science & AI (CS)', avg: 91.2, faculty: 'User / Mr. David Joseph', color: 'bg-blue-600' },
                     { subject: 'English Literature & Language', avg: 88.5, faculty: 'Mrs. Rachel Green', color: 'bg-teal-600' },
                     { subject: 'Mathematics & Calculus', avg: 84.6, faculty: 'Dr. Arthur Vance', color: 'bg-purple-600' },
                     { subject: 'General Science & Physics', avg: 82.8, faculty: 'Mrs. Anitha Raman', color: 'bg-emerald-600' },

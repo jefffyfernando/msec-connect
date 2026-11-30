@@ -170,14 +170,14 @@ export const SocialWallPage: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const isStaffOrAdmin =
-    user?.username === 'adrin' ||
+    user?.username === 'jeffy' ||
     user?.portal_type === 'staff' ||
     user?.roles?.some((r: string) =>
       ['super_admin', 'school_admin', 'principal', 'teacher', 'staff'].includes(r)
     );
 
   const isAdmin =
-    user?.username === 'adrin' ||
+    user?.username === 'jeffy' ||
     user?.roles?.some((r: string) =>
       ['super_admin', 'school_admin', 'principal'].includes(r)
     );

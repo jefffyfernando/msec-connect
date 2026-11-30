@@ -1011,3 +1011,143 @@ async def websocket_room_chat(websocket: WebSocket, room_id: str):
         ws_manager.disconnect(room_id, websocket)
     except Exception:
         ws_manager.disconnect(room_id, websocket)
+
+
+class AdminCreateUserRequest(BaseModel):
+    account_type: str = Field(..., pattern="^(staff|student|alumni)$")
+    full_name: str = Field(..., min_length=2, max_length=150)
+    username: str = Field(..., min_length=2, max_length=100)
+    password: str = Field(..., min_length=3, max_length=128)
+    email: Optional[str] = Field(default=None, max_length=255)
+    department: str = Field(default="CSE", max_length=100)
+    batch_year: str = Field(default="2024", max_length=20)
+    company: str = Field(default="MSEC", max_length=160)
+    role_title: str = Field(default="Member", max_length=160)
+    city: str = Field(default="Chennai", max_length=120)
+
+
+@router.get("/admin/users")
+def admin_list_users(db: Session = Depends(get_db)):
+    ensure_alumni_schema_and_seed(db)
+    users = db.query(User).order_by(desc(User.created_at)).limit(100).all()
+    items = []
+    for u in users:
+        roles = [ur.role.name for ur in u.user_roles if ur.role and ur.role.is_active]
+        account_type = (
+            "alumni"
+            if u.portal_type == "parent"
+            else ("student" if u.portal_type == "student" else "staff")
+        )
+        items.append(
+            {
+                "id": str(u.id),
+                "username": u.username,
+                "full_name": u.full_name,
+                "email": u.email,
+                "portal_type": u.portal_type,
+                "account_type": account_type,
+                "roles": roles,
+                "is_active": u.is_active,
+                "created_at": u.created_at.isoformat() if u.created_at else None,
+            }
+        )
+    return {"items": items, "total": len(items)}
+
+
+@router.post("/admin/users", status_code=status.HTTP_201_CREATED)
+def admin_create_user(payload: AdminCreateUserRequest, db: Session = Depends(get_db)):
+    ensure_alumni_schema_and_seed(db)
+
+    clean_username = payload.username.strip().lower()
+    if db.query(User).filter(User.username == clean_username).first():
+        raise HTTPException(status_code=400, detail="Username is already registered.")
+
+    clean_email = payload.email.strip().lower() if payload.email and payload.email.strip() else None
+    if clean_email and db.query(User).filter(User.email == clean_email).first():
+        raise HTTPException(status_code=400, detail="Email is already registered.")
+
+    if payload.account_type == "staff":
+        portal_type = "staff"
+        role_name = "staff"
+        role_desc = "MSGI Staff / Faculty"
+        default_domain = "staff.msec.edu.in"
+    elif payload.account_type == "student":
+        portal_type = "student"
+        role_name = "student"
+        role_desc = "MSGI Student"
+        default_domain = "student.msec.edu.in"
+    else:
+        portal_type = "parent"
+        role_name = "parent"
+        role_desc = "Verified MSGI Alumni"
+        default_domain = "alumni.msec.edu.in"
+
+    final_email = clean_email or f"{clean_username}@{default_domain}"
+
+    new_user = User(
+        username=clean_username,
+        email=final_email,
+        hashed_password=hash_password(payload.password),
+        full_name=payload.full_name.strip(),
+        portal_type=portal_type,
+        is_active=True,
+    )
+    db.add(new_user)
+    db.flush()
+
+    role = db.query(Role).filter(Role.name == role_name).first()
+    if not role:
+        role = Role(name=role_name, description=role_desc, is_active=True)
+        db.add(role)
+        db.flush()
+
+    db.add(UserRole(user_id=new_user.id, role_id=role.id))
+
+    if payload.account_type == "alumni":
+        parts = payload.full_name.strip().split()
+        initials = (
+            f"{parts[0][0]}{parts[-1][0]}".upper()
+            if len(parts) >= 2
+            else payload.full_name.strip()[:2].upper()
+        )
+        lat, lng, resolved_region = resolve_coords(payload.city, "India")
+        alumni_rec = AlumniProfileRecord(
+            user_id=str(new_user.id),
+            name=payload.full_name.strip(),
+            email=final_email,
+            batch_year=payload.batch_year.strip() or "2024",
+            department=payload.department.strip() or "CSE",
+            course=f"B.E. {payload.department.strip() or 'CSE'}",
+            role_title=payload.role_title.strip() or "Alumni Member",
+            company=payload.company.strip() or "MSGI Network",
+            industry="Technology & Engineering",
+            profession_group="Software & Engineering",
+            city=payload.city.strip() or "Chennai",
+            country="India",
+            region=resolved_region,
+            latitude=lat,
+            longitude=lng,
+            bio=f"MSGI {payload.batch_year} {payload.department} alumnus.",
+            skills_csv=f"{payload.department},Networking",
+            open_to_mentor=True,
+            open_to_refer=False,
+            open_to_collaborate=True,
+            initials=initials,
+            accent_gradient="from-blue-600 to-indigo-600",
+        )
+        db.add(alumni_rec)
+
+    db.commit()
+    db.refresh(new_user)
+
+    return {
+        "id": str(new_user.id),
+        "username": new_user.username,
+        "full_name": new_user.full_name,
+        "email": new_user.email,
+        "portal_type": new_user.portal_type,
+        "account_type": payload.account_type,
+        "roles": [role_name],
+        "is_active": new_user.is_active,
+        "created_at": new_user.created_at.isoformat() if new_user.created_at else None,
+    }

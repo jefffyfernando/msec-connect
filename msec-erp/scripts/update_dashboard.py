@@ -18,7 +18,7 @@ content = content.replace(old_import, new_import, 1)
 
 # 2. Update role conditions
 old_roles = """  const isSuperAdmin =
-    user?.roles?.includes('super_admin') || user?.username === 'adrin';
+    user?.roles?.includes('super_admin') || user?.username === 'jeffy';
   const isAdmin =
     !isSuperAdmin &&
     (user?.roles?.includes('school_admin') ||
@@ -30,7 +30,7 @@ old_roles = """  const isSuperAdmin =
     (user?.roles?.includes('teacher') || user?.portal_type === 'staff');"""
 
 new_roles = """  const isSuperAdmin =
-    user?.roles?.includes('super_admin') || user?.username === 'adrin';
+    user?.roles?.includes('super_admin') || user?.username === 'jeffy';
   const isOfficeStaff =
     !isSuperAdmin &&
     (user?.username === 'staff' ||
@@ -38,7 +38,7 @@ new_roles = """  const isSuperAdmin =
       user?.roles?.includes('accountant') ||
       (user?.portal_type === 'staff' &&
         !user?.roles?.includes('teacher') &&
-        user?.username !== 'adrin' &&
+        user?.username !== 'jeffy' &&
         !user?.roles?.includes('principal') &&
         !user?.username?.startsWith('staff3')));
   const isAdmin =

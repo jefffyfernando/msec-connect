@@ -28,7 +28,7 @@ def init_db():
             logger.info("Empty database detected. Running automated initial seeders...")
             scripts_dir = Path(__file__).resolve().parent.parent.parent / "scripts"
 
-            # 1. Seed demo accounts (adrin, staff, staff3, principal, student1, parent1)
+            # 1. Seed demo accounts (jeffy, staff, staff3, principal, student1, parent1)
             try:
                 from scripts.seed_demo_accounts import seed_demo_accounts
                 seed_demo_accounts()

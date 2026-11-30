@@ -129,7 +129,8 @@ api.interceptors.response.use(
         localStorage.removeItem('access_token');
         localStorage.removeItem('refresh_token');
         localStorage.removeItem('user_info');
-        if (!window.location.href.includes('/login')) {
+        const isAdminPath = window.location.pathname.startsWith('/admin') || window.location.pathname === '//admin';
+        if (!window.location.href.includes('/login') && !isAdminPath) {
           if (window.location.protocol === 'file:') {
             window.location.hash = '#/login';
           } else {
@@ -184,7 +185,8 @@ api.interceptors.response.use(
         localStorage.removeItem('refresh_token');
         localStorage.removeItem('user_info');
 
-        if (!window.location.href.includes('/login')) {
+        const isAdminPath2 = window.location.pathname.startsWith('/admin') || window.location.pathname === '//admin';
+        if (!window.location.href.includes('/login') && !isAdminPath2) {
           if (window.location.protocol === 'file:') {
             window.location.hash = '#/login';
           } else {

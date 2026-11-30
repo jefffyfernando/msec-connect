@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useToast } from '../context/ToastContext';
+import api from '../api/client';
 import {
   BarChart3,
   Users,
@@ -14,6 +15,8 @@ import {
   Trash2,
   Award,
   Plus,
+  UserPlus,
+  RefreshCw,
 } from 'lucide-react';
 import {
   GLOBAL_CHAPTERS,
@@ -69,6 +72,82 @@ export const AdminConsolePage: React.FC = () => {
   const [requireVerification, setRequireVerification] = useState(true);
   const [allowStudentRequests, setAllowStudentRequests] = useState(true);
   const [allowGlobalChapterCreation, setAllowGlobalChapterCreation] = useState(true);
+
+  type RealUserItem = {
+    id: string;
+    username: string;
+    full_name: string;
+    email: string | null;
+    portal_type: string;
+    account_type: 'staff' | 'student' | 'alumni';
+    roles: string[];
+    is_active: boolean;
+  };
+  const [realUsers, setRealUsers] = useState<RealUserItem[]>([]);
+  const [loadingUsers, setLoadingUsers] = useState(false);
+  const [creatingUser, setCreatingUser] = useState(false);
+  const [accountType, setAccountType] = useState<'staff' | 'student' | 'alumni'>('staff');
+  const [newFullName, setNewFullName] = useState('');
+  const [newUsername, setNewUsername] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [newEmail, setNewEmail] = useState('');
+  const [newDepartment, setNewDepartment] = useState('CSE');
+  const [newBatchYear, setNewBatchYear] = useState('2024');
+  const [newCompany, setNewCompany] = useState('');
+  const [newCity, setNewCity] = useState('Chennai');
+
+  const fetchRealUsers = async () => {
+    setLoadingUsers(true);
+    try {
+      const res = await api.get('/alumni/admin/users');
+      setRealUsers(res.data?.items || []);
+    } catch {
+      /* ignore if backend offline */
+    } finally {
+      setLoadingUsers(false);
+    }
+  };
+
+  useEffect(() => {
+    if (activeTab === 'roles') {
+      fetchRealUsers();
+    }
+  }, [activeTab]);
+
+  const handleCreateRealUser = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newFullName.trim() || !newUsername.trim() || !newPassword.trim()) {
+      toast.error('Please enter Full Name, Username, and Password.');
+      return;
+    }
+    setCreatingUser(true);
+    try {
+      const res = await api.post('/alumni/admin/users', {
+        account_type: accountType,
+        full_name: newFullName.trim(),
+        username: newUsername.trim().toLowerCase(),
+        password: newPassword,
+        email: newEmail.trim() || undefined,
+        department: newDepartment.trim() || 'CSE',
+        batch_year: newBatchYear.trim() || '2024',
+        company: newCompany.trim() || 'MSEC Network',
+        city: newCity.trim() || 'Chennai',
+      });
+      setRealUsers((prev) => [res.data, ...prev]);
+      toast.success(
+        `Created ${accountType} account "${res.data.username}" — ready to sign in on the portal.`
+      );
+      setNewFullName('');
+      setNewUsername('');
+      setNewPassword('');
+      setNewEmail('');
+      setNewCompany('');
+    } catch (err: any) {
+      toast.error(err?.response?.data?.detail || 'Failed to create user account.');
+    } finally {
+      setCreatingUser(false);
+    }
+  };
 
   const collabs = useMemo(() => getAllCollaborations(), []);
   const events = useMemo(() => getAllEvents(), []);
@@ -464,23 +543,193 @@ export const AdminConsolePage: React.FC = () => {
         </div>
       )}
 
-      {/* ROLES */}
+      {/* ROLES & REAL USER ACCOUNTS */}
       {activeTab === 'roles' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {[
-            { role: 'Alumni', scope: 'Directory, Map, Mentor Match, Q&A, Opportunities, Volunteer' },
-            { role: 'Students', scope: 'Directory, Mentor Finder, Q&A, Jobs, Projects, Challenges' },
-            { role: 'Faculty', scope: 'All Directory, Mentor Match, Journeys, Projects, Announcements' },
-            { role: 'Admin', scope: 'People, Circles, Moderation, Programs, Insights & Settings' },
-          ].map((item) => (
-            <div key={item.role} className="glass-card p-5 space-y-1.5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-black text-slate-900">{item.role}</h3>
-                <ShieldCheck className="w-4 h-4 text-[#BE185D]" />
+        <div className="space-y-5">
+          {/* Add Real Staff / Student / Alumni Form */}
+          <div className="glass-card p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
+                  <UserPlus className="w-4 h-4 text-[#BE185D]" />
+                  <span>Add Real Account (Staff / Student / Alumni)</span>
+                </h2>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  Creates a live login account in the database so the user can sign in on the root portal.
+                </p>
               </div>
-              <p className="text-xs text-slate-600">{item.scope}</p>
+              <div className="inline-flex p-1 rounded-xl bg-white/60 border border-white/90 gap-1">
+                {(['staff', 'student', 'alumni'] as const).map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setAccountType(t)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize cursor-pointer transition-all ${
+                      accountType === t
+                        ? 'bg-[#BE185D] text-white shadow-xs'
+                        : 'text-slate-700 hover:bg-white/80'
+                    }`}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
             </div>
-          ))}
+
+            <form onSubmit={handleCreateRealUser} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <input
+                type="text"
+                required
+                value={newFullName}
+                onChange={(e) => setNewFullName(e.target.value)}
+                placeholder="Full Name *"
+                className="neu-input px-3.5 py-2.5 text-xs"
+              />
+              <input
+                type="text"
+                required
+                value={newUsername}
+                onChange={(e) => setNewUsername(e.target.value)}
+                placeholder="Username (for login) *"
+                className="neu-input px-3.5 py-2.5 text-xs"
+              />
+              <input
+                type="password"
+                required
+                minLength={3}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Password (min 3 chars) *"
+                className="neu-input px-3.5 py-2.5 text-xs"
+              />
+              <input
+                type="email"
+                value={newEmail}
+                onChange={(e) => setNewEmail(e.target.value)}
+                placeholder="Email (optional)"
+                className="neu-input px-3.5 py-2.5 text-xs"
+              />
+
+              {accountType === 'alumni' && (
+                <>
+                  <input
+                    type="text"
+                    value={newBatchYear}
+                    onChange={(e) => setNewBatchYear(e.target.value)}
+                    placeholder="Batch Year (e.g. 2022)"
+                    className="neu-input px-3.5 py-2.5 text-xs"
+                  />
+                  <input
+                    type="text"
+                    value={newDepartment}
+                    onChange={(e) => setNewDepartment(e.target.value)}
+                    placeholder="Department (e.g. CSE)"
+                    className="neu-input px-3.5 py-2.5 text-xs"
+                  />
+                  <input
+                    type="text"
+                    value={newCompany}
+                    onChange={(e) => setNewCompany(e.target.value)}
+                    placeholder="Company / Organization"
+                    className="neu-input px-3.5 py-2.5 text-xs"
+                  />
+                  <input
+                    type="text"
+                    value={newCity}
+                    onChange={(e) => setNewCity(e.target.value)}
+                    placeholder="City (for Global Map)"
+                    className="neu-input px-3.5 py-2.5 text-xs"
+                  />
+                </>
+              )}
+
+              <div className="sm:col-span-2 lg:col-span-4 flex justify-end pt-1">
+                <button
+                  type="submit"
+                  disabled={creatingUser}
+                  className="neu-btn-primary px-5 py-2.5 text-xs font-bold gap-2 cursor-pointer"
+                >
+                  <UserPlus className="w-3.5 h-3.5" />
+                  <span>{creatingUser ? 'Creating Account...' : `Create ${accountType.charAt(0).toUpperCase() + accountType.slice(1)} Account`}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          {/* Live Database Accounts List */}
+          <div className="glass-card p-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-black text-slate-900">
+                Registered System Accounts ({realUsers.length})
+              </h3>
+              <button
+                type="button"
+                onClick={fetchRealUsers}
+                disabled={loadingUsers}
+                className="neu-btn px-3 py-1.5 text-[11px] font-bold gap-1.5 cursor-pointer"
+              >
+                <RefreshCw className={`w-3 h-3 ${loadingUsers ? 'animate-spin' : ''}`} />
+                <span>Refresh</span>
+              </button>
+            </div>
+            <div className="overflow-x-auto max-h-72 overflow-y-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-200/70 text-[11px] font-bold text-slate-500 uppercase">
+                    <th className="py-2 pr-3">Name</th>
+                    <th className="py-2 pr-3">Username</th>
+                    <th className="py-2 pr-3">Portal</th>
+                    <th className="py-2 pr-3">Email</th>
+                    <th className="py-2">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200/50">
+                  {realUsers.map((u) => (
+                    <tr key={u.id} className="hover:bg-white/40">
+                      <td className="py-2 pr-3 font-semibold text-slate-900">{u.full_name}</td>
+                      <td className="py-2 pr-3 font-mono text-indigo-700">{u.username}</td>
+                      <td className="py-2 pr-3">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-50 text-indigo-700 border border-indigo-200">
+                          {u.account_type}
+                        </span>
+                      </td>
+                      <td className="py-2 pr-3 text-slate-600">{u.email || '—'}</td>
+                      <td className="py-2">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          {u.is_active ? 'Active' : 'Inactive'}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                  {realUsers.length === 0 && !loadingUsers && (
+                    <tr>
+                      <td colSpan={5} className="py-4 text-center text-slate-500">
+                        No database accounts loaded yet.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Role Permission Overview Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              { role: 'Alumni', scope: 'Directory, Map, Mentor Match, Q&A, Opportunities, Volunteer' },
+              { role: 'Students', scope: 'Directory, Mentor Finder, Q&A, Jobs, Projects, Challenges' },
+              { role: 'Faculty', scope: 'All Directory, Mentor Match, Journeys, Projects, Announcements' },
+              { role: 'Admin', scope: 'People, Circles, Moderation, Programs, Insights & Settings' },
+            ].map((item) => (
+              <div key={item.role} className="glass-card p-5 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-black text-slate-900">{item.role}</h3>
+                  <ShieldCheck className="w-4 h-4 text-[#BE185D]" />
+                </div>
+                <p className="text-xs text-slate-600">{item.scope}</p>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

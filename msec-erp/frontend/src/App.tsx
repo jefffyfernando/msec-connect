@@ -8,7 +8,6 @@ import { LandingPage } from './pages/LandingPage';
 import { DashboardPage } from './pages/DashboardPage';
 
 // Performance-optimized dynamic code splitting for sub-pages
-const LoginPage = lazy(() => import('./pages/LoginPage').then(m => ({ default: m.LoginPage })));
 const AlumniDirectoryPage = lazy(() => import('./pages/AlumniDirectoryPage').then(m => ({ default: m.AlumniDirectoryPage })));
 const GlobalMapPage = lazy(() => import('./pages/GlobalMapPage').then(m => ({ default: m.GlobalMapPage })));
 const CollaboratePage = lazy(() => import('./pages/CollaboratePage').then(m => ({ default: m.CollaboratePage })));
@@ -17,6 +16,7 @@ const BatchCommunitiesPage = lazy(() => import('./pages/BatchCommunitiesPage').t
 const SocialWallPage = lazy(() => import('./pages/SocialWallPage').then(m => ({ default: m.SocialWallPage })));
 const CustomizeAdminPage = lazy(() => import('./pages/CustomizeAdminPage').then(m => ({ default: m.CustomizeAdminPage })));
 const AdminConsolePage = lazy(() => import('./pages/AdminConsolePage').then(m => ({ default: m.AdminConsolePage })));
+const AdminRoutePage = lazy(() => import('./pages/AdminRoutePage').then(m => ({ default: m.AdminRoutePage })));
 const CommunityHubPage = lazy(() => import('./pages/CommunityHubPage').then(m => ({ default: m.CommunityHubPage })));
 const ProfilePage = lazy(() => import('./pages/ProfilePage').then(m => ({ default: m.ProfilePage })));
 const ParentNotificationsPage = lazy(() => import('./pages/ParentNotificationsPage').then(m => ({ default: m.ParentNotificationsPage })));
@@ -103,6 +103,9 @@ const NotificationsRouteDispatcher: React.FC = () => {
 export function App() {
   const [showWelcome, setShowWelcome] = React.useState<boolean>(() => {
     try {
+      if (typeof window !== 'undefined' && (window.location.pathname.startsWith('/admin') || window.location.pathname === '//admin')) {
+        return false;
+      }
       return !sessionStorage.getItem('msec_welcome_shown');
     } catch {
       return false;
@@ -127,9 +130,13 @@ export function App() {
             {/* Root Route: Landing Page if guest, Dashboard if authenticated */}
             <Route path="/" element={<RootHandler />} />
 
-            {/* Direct Login URL: Opens Full-Screen Split LoginPage */}
-            <Route path="/login" element={<div className="page-switch-enter"><LoginPage /></div>} />
-            <Route path="/standalone-login" element={<div className="page-switch-enter"><LoginPage /></div>} />
+            {/* Dedicated /admin and //admin Route (Password: 123) */}
+            <Route path="/admin" element={<AdminRoutePage />} />
+            <Route path="//admin" element={<AdminRoutePage />} />
+
+            {/* Keep login on root URL / */}
+            <Route path="/login" element={<Navigate to="/?login=true" replace />} />
+            <Route path="/standalone-login" element={<Navigate to="/?login=true" replace />} />
 
             {/* Public Reconnect Route redirects cleanly */}
             <Route path="/admission-enquiry" element={<Navigate to="/#contact" replace />} />

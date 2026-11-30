@@ -40,7 +40,7 @@ def _resolve_target_student(current_user: User, student_id: Optional[uuid.UUID],
     """
     user_roles = [ur.role.name for ur in current_user.user_roles if ur.role] if hasattr(current_user, "user_roles") else []
     is_admin_or_staff = (
-        current_user.username == "adrin"
+        current_user.username == "jeffy"
         or any(r in user_roles for r in ["super_admin", "school_admin", "principal", "teacher", "counselor"])
     )
 

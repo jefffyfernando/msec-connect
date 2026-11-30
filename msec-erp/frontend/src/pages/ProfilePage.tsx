@@ -86,7 +86,7 @@ export const ProfilePage: React.FC = () => {
   const roleTag =
     user?.portal_type === 'student'
       ? 'Student'
-      : user?.roles?.includes('super_admin') || user?.username === 'adrin'
+      : user?.roles?.includes('super_admin') || user?.username === 'jeffy'
       ? 'Admin'
       : user?.roles?.includes('teacher')
       ? 'Faculty'

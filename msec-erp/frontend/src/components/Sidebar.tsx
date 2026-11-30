@@ -58,7 +58,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onCloseMob
   const isStudent = user?.portal_type === 'student';
   const isParent = user?.portal_type === 'parent';
   const isSuperAdmin =
-    user?.roles?.includes('super_admin') || user?.username === 'adrin';
+    user?.roles?.includes('super_admin') || user?.username === 'jeffy';
 
   const isCoordinator =
     !isSuperAdmin &&
@@ -81,7 +81,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onCloseMob
       user?.roles?.includes('accountant') ||
       (user?.portal_type === 'staff' &&
         !user?.roles?.includes('teacher') &&
-        user?.username !== 'adrin' &&
+        user?.username !== 'admin' &&
         !user?.roles?.includes('principal') &&
         !user?.roles?.includes('coordinator') &&
         !user?.username?.startsWith('staff3') &&
@@ -401,13 +401,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onCloseMob
             </div>
           </div>
         </div>
-        <button
-          onClick={onCloseMobile}
-          aria-label="Close navigation drawer"
-          className="neu-btn lg:hidden w-9 h-9 !rounded-xl text-indigo-700 shrink-0"
-        >
-          <X className="w-4 h-4" />
-        </button>
         <div
           className={`pointer-events-none absolute left-0 right-0 -bottom-5 h-5 bg-gradient-to-b from-white/75 to-transparent z-20 transition-opacity duration-200 ${
             isScrolled ? 'opacity-100' : 'opacity-0'
@@ -501,8 +494,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onCloseMob
               </div>
               <div className="min-w-0">
                 <div className="text-xs font-semibold text-[#1E1B4B] truncate leading-tight">
-                  {user.username === 'adrin'
-                    ? 'Adrin (Admin)'
+                  {isSuperAdmin
+                    ? 'Jeffy (Admin)'
                     : user.username === 'staff'
                     ? 'MSGI Coordinator'
                     : (user.full_name || user.username).replace(/\s*\(Parent\)\s*/i, '')}

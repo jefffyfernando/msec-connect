@@ -28,7 +28,7 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 def _is_staff_or_admin(user: User) -> bool:
     user_roles = [ur.role.name for ur in user.user_roles if ur.role] if hasattr(user, "user_roles") else []
     return (
-        user.username == "adrin"
+        user.username == "jeffy"
         or user.portal_type == "staff"
         or any(r in user_roles for r in ["super_admin", "school_admin", "principal", "teacher", "staff"])
     )
@@ -37,7 +37,7 @@ def _is_staff_or_admin(user: User) -> bool:
 def _is_admin(user: User) -> bool:
     user_roles = [ur.role.name for ur in user.user_roles if ur.role] if hasattr(user, "user_roles") else []
     return (
-        user.username == "adrin"
+        user.username == "jeffy"
         or any(r in user_roles for r in ["super_admin", "school_admin", "principal"])
     )
 

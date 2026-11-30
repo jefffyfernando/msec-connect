@@ -134,9 +134,9 @@ export const ReportsPage: React.FC = () => {
 
   const auditWorkbooks = [
     { title: 'Class 10 Consolidated Attendance Muster Roll', ext: '.xlsx', size: '2.4 MB', scope: 'Grades 1 to 12', date: 'Today, 10:45 AM', user: 'Office Desk Staff', category: 'Statutory Roll' },
-    { title: 'Term 1 Board Examination Gradebook Matrix', ext: '.xlsx', size: '4.8 MB', scope: 'Term 1 Session 2026', date: 'Yesterday, 04:15 PM', user: 'Adrin (Correspondent)', category: 'Examinations' },
+    { title: 'Term 1 Board Examination Gradebook Matrix', ext: '.xlsx', size: '4.8 MB', scope: 'Term 1 Session 2026', date: 'Yesterday, 04:15 PM', user: 'User (Correspondent)', category: 'Examinations' },
     { title: 'Annual Tuition & Transport Fee Collection Ledger', ext: '.xlsx', size: '3.1 MB', scope: 'Session 2026-2027', date: '08 Nov 2026', user: 'Senior Accountant', category: 'Treasury' },
-    { title: 'Faculty & Administrative EPF/ESI Monthly Audit', ext: '.xlsx', size: '1.6 MB', scope: 'October 2026 Cycle', date: '05 Nov 2026', user: 'Adrin (Correspondent)', category: 'Compliance' },
+    { title: 'Faculty & Administrative EPF/ESI Monthly Audit', ext: '.xlsx', size: '1.6 MB', scope: 'October 2026 Cycle', date: '05 Nov 2026', user: 'User (Correspondent)', category: 'Compliance' },
   ];
 
   return (

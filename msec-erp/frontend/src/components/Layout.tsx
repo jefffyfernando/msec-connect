@@ -122,22 +122,14 @@ export const Layout: React.FC<{ children?: React.ReactNode }> = ({ children }) =
 
       {/* Main Layout Container */}
       <div
-        className={`flex-1 flex flex-col w-full max-w-full min-w-0 lg:pl-64 ${
-          isFullStageRoute ? 'h-dvh overflow-hidden' : ''
-        }`}
+        className={`flex-1 flex flex-col w-full max-w-full min-w-0 lg:pl-64 ${isFullStageRoute ? 'h-dvh overflow-hidden' : ''
+          }`}
       >
         <Sidebar mobileOpen={mobileDrawerOpen} onCloseMobile={() => setMobileDrawerOpen(false)} />
 
         {/* Sticky Specular Liquid Glass Top Header */}
         <header className="sticky top-0 z-40 bg-gradient-to-r from-white/74 via-sky-50/42 to-violet-50/46 backdrop-blur-2xl backdrop-saturate-200 border-b border-white/88 px-3 sm:px-6 py-2 flex items-center justify-between shadow-[0_8px_24px_rgba(99,102,241,0.08),inset_0_1.5px_1px_rgba(255,255,255,0.98)] w-full shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <button
-              onClick={() => setMobileDrawerOpen(true)}
-              aria-label="Open navigation menu"
-              className="lg:hidden neu-btn p-1.5 !rounded-xl shrink-0 min-h-[36px] min-w-[36px]"
-            >
-              <Menu className="w-4 h-4" />
-            </button>
             <Link to="/" className="flex items-center gap-2 min-w-0">
               <AnimatedInstitutionalLogo src={customLogoUrl || undefined} size="fill" surface="light" wrapperClassName="!w-7 !h-7 sm:!w-8 sm:!h-8 shrink-0" alt={`${schoolName} Logo`} />
               <span className="font-black text-[#1E1B4B] text-xs sm:text-sm tracking-tight truncate">{schoolName}</span>
@@ -149,7 +141,9 @@ export const Layout: React.FC<{ children?: React.ReactNode }> = ({ children }) =
               <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-gradient-to-br from-white/78 via-sky-50/50 to-violet-50/50 backdrop-blur-xl border border-white/90 shadow-[0_6px_16px_rgba(99,102,241,0.08),inset_0_1.5px_1px_rgba(255,255,255,0.96)] text-xs font-semibold text-[#1E1B4B]">
                 <span className="w-2 h-2 rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-rose-400 shadow-[0_0_8px_rgba(56,189,248,0.85)]"></span>
                 <span className="truncate max-w-[150px]">
-                  {(user.full_name || user.username).replace(/\s*\(Parent\)\s*/i, '')}
+                  {user.roles?.includes('super_admin')
+                    ? 'Jeffy (Super Admin)'
+                    : (user.full_name || user.username).replace(/\s*\(Parent\)\s*/i, '')}
                 </span>
               </div>
             )}
@@ -210,10 +204,9 @@ export const Layout: React.FC<{ children?: React.ReactNode }> = ({ children }) =
                 to={tab.to}
                 end={tab.to === '/'}
                 className={({ isActive }) =>
-                  `flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all min-h-[42px] ${
-                    isActive
-                      ? 'bg-gradient-to-b from-white/92 via-sky-50/75 to-indigo-100/72 backdrop-blur-xl text-indigo-700 font-bold border border-white/95 shadow-[0_4px_12px_rgba(99,102,241,0.18),inset_0_1px_1px_#FFFFFF]'
-                      : 'text-slate-600 hover:text-indigo-700 font-medium'
+                  `flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all min-h-[42px] ${isActive
+                    ? 'bg-gradient-to-b from-white/92 via-sky-50/75 to-indigo-100/72 backdrop-blur-xl text-indigo-700 font-bold border border-white/95 shadow-[0_4px_12px_rgba(99,102,241,0.18),inset_0_1px_1px_#FFFFFF]'
+                    : 'text-slate-600 hover:text-indigo-700 font-medium'
                   }`
                 }
               >
