@@ -490,7 +490,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onCloseMob
           <div className="flex items-center justify-between p-2 rounded-2xl bg-gradient-to-r from-white/80 via-sky-50/50 to-indigo-50/50 backdrop-blur-xl shadow-[0_6px_18px_rgba(99,102,241,0.08),inset_0_1px_0_#FFFFFF] border border-white/90">
             <NavLink to="/profile" onClick={onCloseMobile} className="flex items-center space-x-2 min-w-0 flex-1">
               <div className="w-7 h-7 rounded-full bg-gradient-to-br from-sky-500 via-indigo-500 to-rose-500 flex items-center justify-center text-white font-bold text-xs border border-white/70 shadow-sm shrink-0">
-                {user.username === 'staff' ? 'E' : user.full_name ? user.full_name.charAt(0).toUpperCase() : 'U'}
+                {user.username === 'staff' ? 'E' : isSuperAdmin ? 'J' : user.full_name ? user.full_name.charAt(0).toUpperCase() : 'U'}
               </div>
               <div className="min-w-0">
                 <div className="text-xs font-semibold text-[#1E1B4B] truncate leading-tight">

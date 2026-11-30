@@ -141,7 +141,7 @@ export const Layout: React.FC<{ children?: React.ReactNode }> = ({ children }) =
               <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-gradient-to-br from-white/78 via-sky-50/50 to-violet-50/50 backdrop-blur-xl border border-white/90 shadow-[0_6px_16px_rgba(99,102,241,0.08),inset_0_1.5px_1px_rgba(255,255,255,0.96)] text-xs font-semibold text-[#1E1B4B]">
                 <span className="w-2 h-2 rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-rose-400 shadow-[0_0_8px_rgba(56,189,248,0.85)]"></span>
                 <span className="truncate max-w-[150px]">
-                  {user.roles?.includes('super_admin')
+                  {(user.roles?.includes('super_admin') || user.username === 'jeffy' || user.username === 'adrin')
                     ? 'Jeffy (Super Admin)'
                     : (user.full_name || user.username).replace(/\s*\(Parent\)\s*/i, '')}
                 </span>
