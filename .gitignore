@@ -1,0 +1,64 @@
+# Dependencies & Virtual Environments
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+
+# Build & Output Artifacts
+dist/
+**/dist/
+dist-ssr/
+dist-electron/
+build/
+release/
+.output/
+.vinxi/
+.tanstack/**
+.nitro/
+.cache/
+**/.cache/
+.pytest_cache/
+**/.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+**/.env
+.env.local
+**/.env.local
+.env.*.local
+**/.env.*.local
+.dev.vars
+
+# Databases & Local Uploads/Reports
+*.db
+*.sqlite
+*.sqlite3
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+msec-erp/backend/uploads/*
+!msec-erp/backend/uploads/.gitkeep
+msec-erp/backend/reports/*
+!msec-erp/backend/reports/.gitkeep
+
+# Logs & OS / IDE Files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo

@@ -1,0 +1,86 @@
+/* AnimatedLogo.css - MSEC Official Crest & Orbital Compass Emblem */
+
+.msec-crest-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+@keyframes msecRingDraw {
+  0% {
+    stroke-dashoffset: 616;
+    opacity: 0.35;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes msecOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes msecCrestSettle {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(8px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes msecGoldSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.msec-ring-draw {
+  animation: msecRingDraw 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.msec-orbit-slow {
+  transform-origin: center;
+  animation: msecOrbitSlow 28s linear infinite;
+}
+
+.msec-crest-settle {
+  animation: msecCrestSettle 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.msec-gold-sweep {
+  animation: msecGoldSweep 1.5s cubic-bezier(0.25, 1, 0.5, 1) 0.8s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msec-ring-draw,
+  .msec-orbit-slow,
+  .msec-crest-settle,
+  .msec-gold-sweep {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

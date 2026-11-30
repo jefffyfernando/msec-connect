@@ -1,0 +1,352 @@
+/* AnimatedInstitutionalLogo.css
+ * 5-phase corporate/institutional crest animation:
+ *   Phase 1 (0.0s - 1.5s): Smooth fade-in + subtle 95% -> 100% reveal
+ *   9s continuous cycle (starting seamlessly after reveal):
+ *     Phase 2 (0% - 34%):  Royal Gold (#D4AF37) border aura & light sweep
+ *     Phase 3 (28% - 56%): Subtle light reflection across the central emblem
+ *     Phase 4 (50% - 76%): Gentle red ribbon highlight without distorting the ribbon
+ *     Phase 5 (76% - 100%): Calm, sharp resting state before seamless repeat
+ */
+
+.institutional-logo-wrapper {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.institutional-logo-wrapper--fill {
+  width: 100%;
+  height: 100%;
+}
+
+.institutional-logo {
+  --inst-navy: #101b32;
+  --inst-gold: #d4af37;
+  --inst-white: #ffffff;
+  --inst-loop-duration: 9s;
+  --inst-loop-delay: 1.6s;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  max-width: 75vw;
+  aspect-ratio: 120 / 137;
+  flex-shrink: 0;
+  overflow: visible;
+  animation: institutionalLogoEntrance 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.institutional-logo--no-entrance {
+  animation: none;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Size presets for showcase, headers, and compact badges */
+.institutional-logo--lg {
+  width: 180px;
+  max-width: 75vw;
+}
+
+.institutional-logo--md {
+  width: 132px;
+  max-width: 65vw;
+}
+
+.institutional-logo--sm {
+  width: 56px;
+  max-width: 24vw;
+}
+
+.institutional-logo--xs {
+  width: 38px;
+}
+
+.institutional-logo--fill {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.institutional-logo--custom {
+  aspect-ratio: auto;
+}
+
+/* Soft contrast backing on Deep Navy (#101B32) / dark backgrounds so cutout motto stays crisp */
+.institutional-logo-dark-backing {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 64% 16% at 52% 83%,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.6) 46%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 72% 72% at 52% 48%,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(16, 27, 50, 0.25) 68%,
+      transparent 88%
+    );
+}
+
+/* Phase 2 outer Royal Gold (#D4AF37) border aura */
+.institutional-logo-border-aura {
+  position: absolute;
+  inset: -6%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 68% 72% at 52% 48%,
+    rgba(212, 175, 55, 0.26) 0%,
+    rgba(212, 175, 55, 0.14) 48%,
+    transparent 74%
+  );
+  opacity: 0;
+  animation: institutionalBorderAura var(--inst-loop-duration) ease-in-out
+    var(--inst-loop-delay) infinite;
+  will-change: opacity, transform;
+}
+
+.institutional-logo--dark .institutional-logo-border-aura {
+  background: radial-gradient(
+    ellipse 70% 74% at 52% 48%,
+    rgba(212, 175, 55, 0.38) 0%,
+    rgba(255, 232, 163, 0.18) 46%,
+    transparent 74%
+  );
+}
+
+/* Original institutional emblem image - proportions & artwork kept intact */
+.institutional-logo-image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(16, 27, 50, 0.14));
+}
+
+.institutional-logo--dark .institutional-logo-image {
+  filter:
+    drop-shadow(0 2px 10px rgba(212, 175, 55, 0.18))
+    drop-shadow(0 4px 12px rgba(16, 27, 50, 0.55));
+}
+
+/* Shared PNG silhouette mask for all surface illumination layers */
+.institutional-logo-shine,
+.institutional-logo-emblem,
+.institutional-logo-ribbon {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: var(--inst-logo-mask, url("/mseclogo(1).png"));
+  mask-image: var(--inst-logo-mask, url("/mseclogo(1).png"));
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  opacity: 0;
+  will-change: opacity, background-position;
+}
+
+/* Phase 2: Golden border & crest illumination sweep */
+.institutional-logo-shine {
+  z-index: 2;
+  background-image: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.22) 41%,
+    rgba(212, 175, 55, 0.72) 50%,
+    rgba(255, 240, 185, 0.52) 55%,
+    rgba(255, 255, 255, 0.2) 60%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  animation: institutionalGoldenSweep var(--inst-loop-duration) ease-in-out
+    var(--inst-loop-delay) infinite;
+}
+
+/* Phase 3: Subtle light reflection across the central emblem */
+.institutional-logo-emblem {
+  z-index: 3;
+  clip-path: circle(24% at 52% 48%);
+  background-image: linear-gradient(
+    125deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.18) 40%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(212, 175, 55, 0.35) 57%,
+    transparent 70%
+  );
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  animation: institutionalEmblemGlint var(--inst-loop-duration) ease-in-out
+    var(--inst-loop-delay) infinite;
+}
+
+/* Phase 4: Gentle red ribbon highlight strictly on bottom motto ribbon */
+.institutional-logo-ribbon {
+  z-index: 4;
+  clip-path: inset(75% 4% 8% 4%);
+  background-image: linear-gradient(
+    108deg,
+    transparent 26%,
+    rgba(215, 38, 46, 0.32) 38%,
+    rgba(255, 224, 224, 0.56) 50%,
+    rgba(215, 38, 46, 0.32) 62%,
+    transparent 74%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  animation: institutionalRibbonHighlight var(--inst-loop-duration) ease-in-out
+    var(--inst-loop-delay) infinite;
+}
+
+/* Phase 1 Keyframe: Smooth entrance (1.5s, 95% -> 100%) */
+@keyframes institutionalLogoEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Phase 2 Keyframes: Golden border glow & light sweep (0% - 34%) */
+@keyframes institutionalBorderAura {
+  0%,
+  3% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  14% {
+    opacity: 0.78;
+    transform: scale(1.02);
+  }
+  26% {
+    opacity: 0.45;
+    transform: scale(1.03);
+  }
+  36%,
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes institutionalGoldenSweep {
+  0%,
+  2% {
+    background-position: 100% 0;
+    opacity: 0;
+  }
+  9% {
+    opacity: 0.9;
+  }
+  28% {
+    background-position: -100% 0;
+    opacity: 0.85;
+  }
+  35%,
+  100% {
+    background-position: -100% 0;
+    opacity: 0;
+  }
+}
+
+/* Phase 3 Keyframe: Central emblem reflection (28% - 56%) */
+@keyframes institutionalEmblemGlint {
+  0%,
+  27% {
+    background-position: 100% 0;
+    opacity: 0;
+  }
+  34% {
+    opacity: 0.85;
+  }
+  49% {
+    background-position: -100% 0;
+    opacity: 0.78;
+  }
+  56%,
+  100% {
+    background-position: -100% 0;
+    opacity: 0;
+  }
+}
+
+/* Phase 4 Keyframe: Gentle bottom ribbon illumination (50% - 76%) */
+@keyframes institutionalRibbonHighlight {
+  0%,
+  49% {
+    background-position: 100% 0;
+    opacity: 0;
+  }
+  56% {
+    opacity: 0.9;
+  }
+  70% {
+    background-position: -100% 0;
+    opacity: 0.82;
+  }
+  77%,
+  100% {
+    background-position: -100% 0;
+    opacity: 0;
+  }
+}
+
+/* Accessibility: honor user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .institutional-logo,
+  .institutional-logo-border-aura,
+  .institutional-logo-shine,
+  .institutional-logo-emblem,
+  .institutional-logo-ribbon {
+    animation: none !important;
+  }
+
+  .institutional-logo {
+    opacity: 1;
+    transform: none;
+  }
+
+  .institutional-logo-border-aura,
+  .institutional-logo-shine,
+  .institutional-logo-emblem,
+  .institutional-logo-ribbon {
+    opacity: 0;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .institutional-logo--lg {
+    width: 135px;
+  }
+
+  .institutional-logo--md {
+    width: 112px;
+  }
+
+  .institutional-logo--sm {
+    width: 44px;
+  }
+}
